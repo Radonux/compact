@@ -144,7 +144,11 @@ path, and so does everything it sets.
    ceiling is at least 0.1 is fitted by PySR from three seeds, the best
    kept. The network decomposes when every such direction is recovered,
    with at least 3 distinct formulas. A network is a hit when it is
-   trained well against BBRv3 and decomposes. A hit is run in the
+   trained well against BBRv3 and decomposes. The search goes on after
+   a hit, to estimate how often a draw decomposes: the share of draws
+   that decompose, and of those that are hits, each with a
+   Clopper-Pearson 95% interval, over all draws, by width and by whether
+   a draw is trained well. A hit is run in the
    closed loop on its formulas and retrained in step 4 of the plan; the
    test links are read once, after that. The frozen decoder fed latents
    rebuilt from the formulas is reported but decides nothing: it fails
