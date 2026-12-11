@@ -1124,7 +1124,7 @@ def select_summary(result: dict[str, Any]) -> str:
 CONCEPT_ROWS, MAXSIZE, SAME = 4000, 20, 0.9
 FLOOR, RECOVERED = 0.1, 0.8  # the ceiling's least R^2; PySR's least share of it
 CONCEPT_ITERATIONS = 60  # PySR's niterations per latent
-WINDOW = "window_pkts"  # the window in force, the first input of every formula
+WINDOW = lcfs.WINDOW  # the window in force, the first input of every formula
 # PySR's added loss for a formula whose units do not agree; with units, a
 # formula at or above it is never kept.
 UNIT_PENALTY = 1000.0

@@ -16,6 +16,7 @@ from expliccit_env.train import data, library
 from expliccit_env.train.graph import TruthColumns
 from expliccit_env.train.lcfs import Labels, columns, known, units
 from expliccit_env.train.spec import Net1Spec
+from expliccit_env.train.trajectories import _labels
 
 # Seed 128's last direction, as decompose printed it.
 FORMULA = (
@@ -133,6 +134,19 @@ def test_stored_features_give_strided_steps_the_formula_of_every_step(tmp_path: 
         bare.labels[FORMULA]
     with pytest.raises(KeyError, match="not stored"):
         Labels(eps["e0"])[FORMULA]
+
+
+def test_a_formula_reads_the_window_from_the_steps_cwnd(tmp_path: Path) -> None:
+    lab = _episode(12, 0)
+    cwnd = np.array([0, 1, 2, 10, 40, 7, 7, 3, 90, 5, 6, 8], np.float32)
+    _shard(tmp_path / "s", [_table("e0", lab).append_column("cwnd", pa.array(cwnd))])
+    steps = data.load([tmp_path], seed=0, val=0.0, test=0.0, stride=6)
+    # As ground.py reads it: the window in force, in packets, at least 1.
+    want = np.maximum(cwnd, 1)[steps.step]
+    assert np.allclose(steps.labels["[window_pkts] / 2"], want / 2)
+    # And so do a rollout's labels, which net2's training reads.
+    rollout = _labels(_table("e0", lab).append_column("cwnd", pa.array(cwnd)))
+    assert np.allclose(rollout["[window_pkts] / 2"], np.maximum(cwnd, 1) / 2)
 
 
 def test_a_formula_reads_a_label_in_its_physical_units() -> None:

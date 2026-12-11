@@ -225,6 +225,9 @@ example `4.67 - log([max_960ms(buffer_fill)] + 78.0)`. It reads each
 feature in the units PySR read it (ms, Mbit/s, kB or none) and has no
 unit itself. `library.evaluate` reads only + - * /, powers, log, numbers
 and bracketed features, so a formula is data and never runs as code.
+Every formula may also read `[window_pkts]`, the window in force in
+packets, which net1's and net2's training data take from each step's
+cwnd (`lcfs.WINDOW`).
 
 A feature over past steps needs every step of the episode. Rows loaded
 with every step compute it. Strided rows cannot, so

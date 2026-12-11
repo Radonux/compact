@@ -27,7 +27,7 @@ from expliccit_env.train import fit, score
 from expliccit_env.train.actors import Rules, front, target, teacher3_u, teacher_u
 from expliccit_env.train.graph import Front
 from expliccit_env.train.handoff import PolicyTeacher
-from expliccit_env.train.lcfs import Labels, columns, units
+from expliccit_env.train.lcfs import WINDOW, Labels, columns, units
 from expliccit_env.train.mixture import active, realized
 from expliccit_env.train.recurrent import OBS_MIN_RTT, decision_steps
 from expliccit_env.train.spec import Gate3, Net2Spec, PPOSpec
@@ -84,14 +84,17 @@ def _read(path: Path, eids: set[str], lcfs: tuple[str, ...]) -> pa.Table | None:
 
 
 def _labels(t: pa.Table) -> Labels:
-    """One flow's labels; its rows are every step of its episode, in order."""
+    """One flow's labels, and the window in force from its cwnd; its rows
+    are every step of its episode, in order."""
     step = np.asarray(t["step"].to_numpy(zero_copy_only=False), np.int64)
+    cwnd = np.asarray(t["cwnd"].to_numpy(zero_copy_only=False), np.float32)
     return Labels(
         {
             c.removeprefix("label_"): np.asarray(t[c].to_numpy(zero_copy_only=False), np.float32)
             for c in t.column_names
             if c.startswith("label_")
-        },
+        }
+        | {WINDOW: np.maximum(cwnd, np.float32(1))},
         rows=(np.zeros(step.size, np.int64), step),
     )
 

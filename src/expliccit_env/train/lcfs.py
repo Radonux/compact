@@ -41,6 +41,10 @@ type F32 = npt.NDArray[np.float32]
 # training; in a policy graph the same formulas get torch tensors.
 type Get = Callable[[str], F32]
 
+# The window in force at a step, in packets: the first input of every
+# fitted formula (experiments/ground.py), read from the step's cwnd.
+WINDOW: Final = "window_pkts"
+
 # Label columns, with the factor to the units net1's errors are reported in.
 _COLUMNS: Final = {
     "queue_delay_mean_ns": (1e-6, "ms"),

@@ -15,7 +15,7 @@ import pyarrow.compute as pc
 import pyarrow.parquet as pq
 
 from expliccit_env.policy import OBS_DIM
-from expliccit_env.train.lcfs import Labels
+from expliccit_env.train.lcfs import WINDOW, Labels
 
 type F32 = npt.NDArray[np.float32]
 type Split = Literal["train", "val", "test"]
@@ -144,11 +144,12 @@ def load(
         if split_by == "row"
         else np.array([split_of[e] for e in episode_ids])[episode]
     )
+    cwnd = cat.pop("cwnd")
     return Steps(
         obs=cat.pop("obs"),
         action=cat.pop("action"),
         reward=cat.pop("reward"),
-        cwnd=cat.pop("cwnd"),
+        cwnd=cwnd,
         episode=episode,
         step=step,
         episode_ids=episode_ids,
@@ -157,7 +158,8 @@ def load(
         # Every step of whole episodes, in order, unless strided: then a
         # fitted formula reads only the features stored with the steps.
         labels=Labels(
-            {k.removeprefix("label_").removeprefix("feature_"): v for k, v in cat.items()},
+            {k.removeprefix("label_").removeprefix("feature_"): v for k, v in cat.items()}
+            | {WINDOW: np.maximum(cwnd, np.float32(1))},
             rows=(episode, step) if stride == 1 else None,
         ),
     )
