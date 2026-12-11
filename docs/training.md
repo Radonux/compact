@@ -162,7 +162,7 @@ release's tag.
 |---|---|---|
 | `concepts-data.json` | `ground.py spec` writes net1's spec on the hit's concepts, then net1 v5's training set is recorded with the features they read | `concepts.json`, `concepts.md`, the step data |
 | `concepts-net1.json` | `net1_train.py` on that spec and data | `net1/net1.pt` and its report |
-| `concepts-controller.json` | net2 on that net1, and on the estimator of the seven hand-picked LCFs, cloned from BBRv3 and trained by reinforcement learning with the window fixed, eight seeds each, against BBRv3 | the policies and `versus-bbr3` |
+| `concepts-controller.json` | net2 on that net1, cloned from BBRv3 and trained by reinforcement learning with the window fixed, eight seeds, against BBRv3; the same recipe on the seven hand-picked LCFs is `exp-concepts-controller-54`'s | the policies and `versus-bbr3` |
 
     uv run python experiments/ground.py spec OUT/concepts.json HIT_DIR [--base SPEC.json]
 
