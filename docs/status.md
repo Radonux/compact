@@ -36,7 +36,7 @@ drift less and gain no more ([below](#longer-training)).
 | 1 Setup | done: the estimator of the seven LCFs and the rule graph as releases |
 | 2 Train | bootstrapped from Cubic and BBRv3; reinforcement learning tuned at width 10 and confirmed at widths 7, 10 and 16 over three seeds; against BBRv3 Cubic's width 10 is trained well; longer training did not pay, at either rate |
 | 3 Ground | the latents carry the decision, whether or not the encoder sees the window; beyond it, the queueing delay and the arrival rate; the seed search found five networks that are trained well and decompose; seed 487 recovers all 6 of its directions with 6 distinct formulas |
-| 4 Retrain | Seed 128's concepts do not work at m = all at the hit's recipe: of eight seeds of net2 on its five formulas, none is trained well, each within the margin of BBRv3 alone and below it with a competing flow. On the seven LCFs, none is trained well either, each within alone and unresolved with a competing flow. Every cell stopped after 40 to 77 of its 120 iterations. By the owner's choice step 4 now runs on the twenty-fifth batch's width 7 seed 487: net1 has learned its concepts and net2 is training on that net1 ([below](#retraining-seed-487)). Any hit runs by naming it in one input. Built: net1 on fitted formulas, with the features over past steps kept beside strided steps; net2 on net1 with a fixed window, cloned from BBRv3 ([methodology.md](methodology.md#retraining)). UNRUN: the count over m, the oracle and the comparisons. |
+| 4 Retrain | Seed 128's concepts do not work at m = all at the hit's recipe: of eight seeds of net2 on its five formulas, none is trained well, each within the margin of BBRv3 alone and below it with a competing flow. On the seven LCFs, none is trained well either, each within alone and unresolved with a competing flow. Every cell stopped after 40 to 77 of its 120 iterations. Seed 487's concepts, run by the owner's choice, do not work at m = all either: of eight seeds of net2 on its six formulas, none is trained well. One is within the margin of BBRv3 alone and none with a competing flow, where five are unresolved and three below; reinforcement learning never beat cloning ([below](#retraining-seed-487)). Any hit runs by naming it in one input. Built: net1 on fitted formulas, with the features over past steps kept beside strided steps; net2 on net1 with a fixed window, cloned from BBRv3 ([methodology.md](methodology.md#retraining)). UNRUN: the count over m, the oracle and the comparisons. |
 
 ## Training the discovery controller
 
@@ -688,7 +688,8 @@ seed 468 is trained well and recovers 3 of its 4 directions along its
 axes. The twenty-fifth found
 width 7 seed 487, trained well and decomposed along its axes: all 6 of
 its directions that have a ceiling, with 6 distinct formulas, the most
-of any hit, and by the owner's choice it goes to step 4. The twentieth
+of any hit, and by the owner's choice it went to step 4, where its
+concepts do not work ([below](#retraining-seed-487)). The twentieth
 to the twenty-third trained 10 of their 128 draws well, which at the
 rate of the second to the nineteenth (92 of 576) has a chance of about
 0.005; the twenty-fourth and twenty-fifth trained 7
@@ -699,9 +700,8 @@ decomposes from more draws. The twenty-sixth batch
 (`exp-controller-seed-search-77`,
 `experiments/controller-seed-search.json` at commit `2c3eb9f1d`) trains
 BBRv3's seeds 493 to 508 at widths 7 and 10, in the same way. UNRUN:
-the twenty-sixth batch, which is training, step 4 on seed 487 past its
-step data, seed 487 in the closed loop on its formulas, and a release
-of the first batch's scores.
+the twenty-sixth batch, which is training, seed 487 in the closed loop
+on its formulas, and a release of the first batch's scores.
 
 `ground.py decompose` on the 18 confirmed controllers
 (`exp-ground-rl-confirm-32`, the window seen) and the 18 with the window
@@ -787,9 +787,57 @@ seeds (201 to 208) at the recipe of seed 128's step 4, against BBRv3.
 The same recipe on the seven hand-picked LCFs is
 `exp-concepts-controller-54`'s, measured in
 `exp-concepts-versus-bbr3-55`; training has not changed since, so it is
-not run again. Training. The rule fixed in the experiment decides: the
-concepts work at m = all when a draw is trained well against BBRv3.
-UNRUN: the draws' comparison with BBRv3, and the test links.
+not run again. Every cell used up its 8,100 s of reinforcement learning
+after 40 to 71 of the 120 iterations, in about 3 h 40 min per cell.
+
+The trainer's evaluations on the validation links, as log utility minus
+the fixed rule's, range over the eight seeds:
+
+| net2 reads | After cloning | Best evaluation | Last evaluation | Last, Cubic from 0 s |
+|---|---|---|---|---|
+| Seed 487's formulas | -0.58 to -0.35 | -0.58 to -0.35 | -0.77 to -0.54 | -1.83 to -1.57 |
+| Seed 128's formulas | -0.60 to -0.50 | -0.53 to -0.47 | -0.66 to -0.53 | -1.65 to -1.32 |
+| The seven LCFs | -1.85 to -0.87 | -0.27 to -0.15 | -0.27 to -0.15 | -0.82 to -0.24 |
+
+- Reinforcement learning gains nothing on seed 487's formulas. Each
+  seed's best evaluation is its start, or within 0.001 of it, and every
+  later evaluation is lower. A cell keeps its best evaluated policy by
+  log utility minus BBRv3's, so seven of the eight draws are the cloned
+  policy, and seed 201's is its iteration 19, which scores the same.
+- Cloning's own evaluations move by up to 0.27 between its checkpoints,
+  against BBRv3 (seed 204: -0.06 at iteration 29, -0.29 at 39), and
+  reinforcement learning starts from cloning's last checkpoint.
+
+Each draw's kept policy against BBRv3 on the validation episodes of
+`exp-teachers-val-35`, log utility minus BBRv3's, paired by link, with
+a bootstrap 95% interval over the 21 links (`versus-bbr3` in the
+release):
+
+| net2 reads | Alone, minus BBRv3 | Within | With a competing flow | Within | Share with a competing flow | Trained well |
+|---|---|---|---|---|---|---|
+| Seed 487's formulas | -0.22 to +0.16 | 1 of 8, 7 unresolved | -0.62 to -0.09 | 0 of 8; 5 unresolved, 3 below | 0.35 to 0.57 | 0 of 8 |
+| Seed 128's formulas | +0.09 to +0.20 | 8 of 8 | -0.66 to -0.52 | 0 of 8, all below | 0.35 to 0.40 | 0 of 8 |
+| The seven LCFs | +0.22 to +0.32 | 8 of 8 | -0.25 to +0.02 | 0 of 8, all unresolved | 0.47 to 0.57 | 0 of 8 |
+| Seed 487 itself | +0.19 | yes | +0.09 | yes | | yes |
+
+BBRv3's own share is 0.53.
+
+- No draw is trained well. By the rule fixed in the experiment before
+  any draw was scored, seed 487's concepts do not work at m = all at
+  this recipe, and the test links are not read.
+- With a competing flow, seeds 201, 204 and 207 are below the margin
+  (-0.47, -0.62 and -0.40), the first two taking shares of 0.38 and
+  0.35; seed 201 is the one draw within alone (+0.16, +0.04 to +0.28).
+  The other five take 0.53 to 0.57 and are unresolved in both
+  conditions.
+- The closest draw, seed 202, is -0.05 (-0.29 to +0.14) alone and -0.09
+  (-0.26 to +0.06) with a competing flow.
+- Against seed 128's formulas, seed 487's draws do worse alone and
+  better with a competing flow, where they come near the seven LCFs'
+  draws.
+
+UNRUN: the test links, which the rule leaves unread, and any recipe but
+the hit's.
 
 ## Retraining seed 128
 
@@ -924,7 +972,7 @@ UNRUN: the count over m, and the other comparisons.
 | `exp-concepts-versus-bbr3-55` | Each draw of `exp-concepts-controller-54` against BBRv3 on the validation episodes, with the rollouts. |
 | `exp-concepts-data-78` | Step data for net1 on seed 487's concepts, as `exp-concepts-data-52`: all 14,400 episodes. |
 | `exp-concepts-net1-79` | net1 on seed 487's concepts. |
-| `exp-concepts-controller-80` | net2 on that net1, eight seeds, and each draw against BBRv3 on the validation episodes. Running. |
+| `exp-concepts-controller-80` | net2 on that net1, eight seeds, and each draw against BBRv3 on the validation episodes. No draw is trained well. |
 | `exp-controller-seed-search-56` | The fifth batch: BBRv3's seeds 157 to 172, widths 7 and 10, as the second. No hit. |
 | `exp-controller-seed-search-57` | The sixth batch: BBRv3's seeds 173 to 188, widths 7 and 10, as the second. No hit. |
 | `exp-controller-seed-search-58` | The seventh batch: BBRv3's seeds 189 to 204, widths 7 and 10, as the second. No hit. |
