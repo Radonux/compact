@@ -818,7 +818,7 @@ release):
 | Seed 487's formulas | -0.22 to +0.16 | 1 of 8, 7 unresolved | -0.62 to -0.09 | 0 of 8; 5 unresolved, 3 below | 0.35 to 0.57 | 0 of 8 |
 | Seed 128's formulas | +0.09 to +0.20 | 8 of 8 | -0.66 to -0.52 | 0 of 8, all below | 0.35 to 0.40 | 0 of 8 |
 | The seven LCFs | +0.22 to +0.32 | 8 of 8 | -0.25 to +0.02 | 0 of 8, all unresolved | 0.47 to 0.57 | 0 of 8 |
-| Seed 487 itself | +0.19 | yes | +0.09 | yes | | yes |
+| Seed 487 itself | +0.19 | yes | +0.09 | yes | 0.62 | yes |
 
 BBRv3's own share is 0.53.
 
