@@ -96,9 +96,12 @@ def test_the_grounding_library_holds_every_stored_label_and_composite() -> None:
     assert {label_name(n, w) for n in WINDOWED for w in WINDOWS_MS} <= set(names) | {
         label_name("drop_fraction", w) for w in WINDOWS_MS
     }
-    # A label column that no LCF names still joins.
+    # A label column that no LCF names still joins; the window in force,
+    # which the steps carry for fitted formulas, does not.
     labels["made_up_bytes"] = np.full(50, 2000.0, np.float32)
-    assert "made_up_bytes" in ground.base_variables(SimpleNamespace(labels=labels))[0]
+    labels[lcfs.WINDOW] = np.full(50, 40.0, np.float32)
+    names = ground.base_variables(SimpleNamespace(labels=labels))[0]
+    assert "made_up_bytes" in names and lcfs.WINDOW not in names
     # With only one window stored, the other window's composites are left out.
     short = lcfs.Labels({k: v for k, v in labels.items() if not k.endswith("_10ms")})
     assert not any(

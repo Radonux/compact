@@ -200,7 +200,9 @@ def base_variables(s: steps_data.Steps) -> tuple[list[str], F64]:
     """Every stored label and every composite the stored labels give, on a
     logarithmic scale; NaN where it is undefined. The names depend on the
     stored columns alone, so every rollout of one guest gives the same."""
-    stored = {n for n in s.labels if not needs_history(n)}  # not a stored feature
+    # Not a stored feature, and not the window in force: the steps carry it
+    # for fitted formulas, and here it is the sender's own, held as SENDER.
+    stored = {n for n in s.labels if not needs_history(n) and n != lcfs.WINDOW}
     made = {n for n in lcfs.LCF_UNITS if n not in stored and lcfs.columns([n]) <= stored}
     names = sorted(stored | made)
     return names, np.stack([scaled(n, s.labels[n]) for n in names], axis=1)
