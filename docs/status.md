@@ -272,11 +272,11 @@ basis; nothing is found in noise.
 
 The concepts come from one network that is trained well and whose
 latents decompose ([methodology](methodology.md#grounding)).
-Twenty-nine batches have run, five draws at a time, and every draw
+Thirty batches have run, five draws at a time, and every draw
 finished. The third has two hits, the fourth to the seventeenth none,
 the eighteenth one, the nineteenth and twentieth none, the twenty-first
 one, the twenty-second to the twenty-fourth none, the twenty-fifth one
-and the twenty-sixth to the twenty-ninth none.
+and the twenty-sixth to the thirtieth none.
 
 - The first batch (`exp-controller-seed-search-47`) trained seeds 101 to
   108 at each teacher's better recipe, widths 7 and 10: 32 draws, 2.5 to
@@ -309,16 +309,17 @@ and the twenty-sixth to the twenty-ninth none.
   (`exp-controller-seed-search-76`), twenty-sixth
   (`exp-controller-seed-search-77`), twenty-seventh
   (`exp-controller-seed-search-81`), twenty-eighth
-  (`exp-controller-seed-search-83`) and twenty-ninth
-  (`exp-controller-seed-search-84`) batches dropped Cubic and trained
+  (`exp-controller-seed-search-83`), twenty-ninth
+  (`exp-controller-seed-search-84`) and thirtieth
+  (`exp-controller-seed-search-85`) batches dropped Cubic and trained
   BBRv3's seeds 109 to 124, 125 to 140, 141 to 156, 157 to 172, 173 to
   188, 189 to 204, 205 to 220, 221 to 236, 237 to 252, 253 to 268, 269
   to 284, 285 to 300, 301 to 316, 317 to 332, 333 to 348, 349 to 364,
   365 to 380, 381 to 396, 397 to 412, 413 to 428, 429 to 444, 445 to
-  460, 461 to 476, 477 to 492, 493 to 508, 509 to 524, 525 to 540 and
-  541 to 556 at widths 7 and 10: 32 draws each, in about 21, 22, 25,
-  23, 23, 22, 23, 21, 23, 22, 23, 22, 24, 23, 24, 23, 24, 22, 22, 23,
-  25, 25, 22, 24, 23, 24, 24 and 23 h. The
+  460, 461 to 476, 477 to 492, 493 to 508, 509 to 524, 525 to 540, 541
+  to 556 and 557 to 572 at widths 7 and 10: 32 draws each, in about 21,
+  22, 25, 23, 23, 22, 23, 21, 23, 22, 23, 22, 24, 23, 24, 23, 24, 22,
+  22, 23, 25, 25, 22, 24, 23, 24, 24, 23 and 23 h. The
   seventh's first five draws were cancelled together after 2 h, with no
   cause in the logs, and a second attempt re-ran them in 5 h. The
   twentieth's width 10 seed 401 was cancelled after 1.5 h when its
@@ -358,6 +359,7 @@ and the twenty-sixth to the twenty-ninth none.
 | 27 | BBRv3, window hidden | 2 of 32 | 45 of 214 | 28 of 224 | 4 | 0 of 32 | 0 |
 | 28 | BBRv3, window hidden | 6 of 32 | 38 of 238 | 21 of 228 | 5 | 0 of 32 | 0 |
 | 29 | BBRv3, window hidden | 3 of 32 | 28 of 244 | 28 of 236 | 4 | 0 of 32 | 0 |
+| 30 | BBRv3, window hidden | 4 of 32 | 56 of 235 | 31 of 217 | 5 | 0 of 32 | 0 |
 
 The five hits, each along its own axes, on 126 validation episodes
 (about 91,000 decisions each):
@@ -514,7 +516,10 @@ The five hits, each along its own axes, on 126 validation episodes
   seed 535 recovers 4 of its 8 directions along its axes, and width 10
   seed 533 3 of its 7 after varimax. In the twenty-ninth, width 10 seed
   543 and width 7 seeds 542 and 555; along their axes they recover 2 of
-  10, none of 6 and 1 of 5 of their directions.
+  10, none of 6 and 1 of 5 of their directions. In the thirtieth, width
+  10 seeds 567 and 572 and width 7 seeds 562 and 572; along their axes
+  they recover 5 of 9, 5 of 9, none of 7 and 1 of 7 of their
+  directions, and after varimax 3 of 7, 2 of 6, 1 of 6 and none of 7.
 - Neither, but close: the eighth batch's width 7 seed 211 (+0.03, -0.14
   to +0.19 with a competing flow) recovers 4 of its 5 directions along
   its axes with 3 formulas; the fifth reaches R^2 0.47 where 0.49 is
@@ -679,7 +684,20 @@ The five hits, each along its own axes, on 126 validation episodes
   (-0.15, -0.34 to +0.02) recovers 3 of its 4 directions with 3
   formulas (the fourth reaches 0.25 where 0.27 is needed, of 0.34), and
   its width 7 seed 520 (-0.02, -0.21 to +0.13) 2 of its 3 with 2 (the
-  third reaches 0.05 of 0.11).
+  third reaches 0.05 of 0.11). The thirtieth's width 7 seed 566 (-0.01,
+  -0.18 to +0.15 with a competing flow) recovers 2 of its 3 directions
+  on either basis: along its axes with 2 formulas, correlated above 0.9
+  and so 1 distinct (R^2 0.51 and 0.55 of ceilings 0.38 and 0.55), the
+  third reaching 0.04 where 0.11 is needed, of a ceiling of 0.14; after
+  varimax with 2 formulas (R^2 0.38 and 0.38 of ceilings 0.30 and
+  0.38), the third reaching 0.09 where 0.10 is needed, of 0.13. The
+  recovered formulas read the mean queueing delay over 240 and 960 ms
+  and the mean queueing delay on the ACK path over 240 ms. The
+  thirtieth's width 7 seed 557 (-0.12, -0.31 to +0.06 with a competing
+  flow) recovers both of its directions along its axes (R^2 0.38 and
+  0.36 of ceilings 0.39 and 0.34) with 2 formulas, one too few; they
+  read the RTT ratio, the window, the receive rate and the highest
+  arrival rate of all flows over 960 ms.
 - Decomposed but not trained well, all unresolved with a competing flow:
   the second batch's width 7 seed 109 (-0.09, -0.28 to +0.10), the
   third's width 10 seed 131 (-0.01, -0.20 to +0.16), which recovers all 6
@@ -727,18 +745,18 @@ The five hits, each along its own axes, on 126 validation episodes
   363, 380, 392 and 449 and its width 7 seeds 186, 202, 251, 255, 411,
   429, 481, 485, 493 and 508 fall below the margin. The draws not named
   here as trained well are unresolved.
-- Over BBRv3's 921 networks with the window hidden (9 earlier, 912 of
-  the twenty-nine batches), 1964 of 13102 directions are recovered
-  (0.15), with a median of 7 to recover per network and basis.
-- How often a draw decomposes, over BBRv3's 912 draws of the
-  twenty-nine batches, with Clopper-Pearson 95% intervals: 14 decompose
-  (0.015, 0.008 to 0.026) and 5 are hits (0.005, 0.002 to 0.013). At
-  width 7, 11 of 456 decompose (0.024, 0.012 to 0.043) and all 5 hits
-  are width 7; at width 10, 3 of 456 (0.007, 0.001 to 0.019), Fisher's
-  exact test p = 0.06. Of the 130 draws trained well, 5 decompose
-  (0.038, 0.013 to 0.087); of the other 782, 9 (0.012, 0.005 to 0.022),
-  p = 0.04. Were the two independent, about 2.0 hits were expected
-  where 5 were found. Width 7 has fewer directions to recover, which
+- Over BBRv3's 953 networks with the window hidden (9 earlier, 944 of
+  the thirty batches), 2051 of 13554 directions are recovered (0.15),
+  with a median of 7 to recover per network and basis.
+- How often a draw decomposes, over BBRv3's 944 draws of the thirty
+  batches, with Clopper-Pearson 95% intervals: 14 decompose (0.015,
+  0.008 to 0.025) and 5 are hits (0.005, 0.002 to 0.012). At width 7,
+  11 of 472 decompose (0.023, 0.012 to 0.041) and all 5 hits are width
+  7; at width 10, 3 of 472 (0.006, 0.001 to 0.019), Fisher's exact test
+  p = 0.06. Of the 134 draws trained well, 5 decompose (0.037, 0.012 to
+  0.085); of the other 810, 9 (0.011, 0.005 to 0.021), p = 0.04. Were
+  the two independent, about 2.0 hits were expected where 5 were
+  found. Width 7 has fewer directions to recover, which
   may be all of its edge.
 
 The owner kept mining for a better hit, since the third batch found two
@@ -772,11 +790,12 @@ rate has a chance of about 0.10. The twenty-seventh
 BBRv3's seeds 509 to 524 in the same way, 2 of 32 well. The
 twenty-sixth and twenty-seventh together trained 4 of 64 well, a chance
 of about 0.02 at that rate. The twenty-eighth trained 6 of 32 well,
-near that rate, and the twenty-ninth 3 of 32, a chance of about 0.2;
-the twenty-sixth to the twenty-ninth trained 13 of 128 well, a chance
-of about 0.04, and the twentieth to the twenty-ninth 37 of 320, a
-chance of about 0.02. Only the seeds changed between them, and whether
-the dip is a change on the runners is open. The
+near that rate, the twenty-ninth 3 of 32, a chance of about 0.2, and
+the thirtieth 4 of 32, near that rate; the twenty-sixth to the
+thirtieth trained 17 of 160 well, a chance of about 0.04, and the
+twentieth to the thirtieth 41 of 352, a chance of about 0.01. Only
+the seeds changed between them, and whether the dip is a change on the
+runners is open. The
 twenty-sixth found none; its width 7 seed 502 decomposes along its axes
 and is not trained well. The twenty-seventh found none; its width 7
 seed 513 is trained well and recovers all 3 of its directions along its
@@ -785,7 +804,11 @@ found none; its width 7 seed 535 is trained well and recovers 4 of its
 5 directions along its axes. The twenty-ninth found none and came no
 closer: no draw falls one direction short on either basis, and the
 nearest, width 10 seed 550, which is not trained well, recovers 4 of
-its 6 directions along its axes. Mining continues, by the owner's choice,
+its 6 directions along its axes. The thirtieth found none; its width 7
+seed 566, which is not trained well, recovers 2 of its 3 directions on
+either basis, and its width 7 seed 557, not trained well, recovers
+both of its directions along its axes with 2 distinct formulas where 3
+are needed. Mining continues, by the owner's choice,
 to estimate how often a draw decomposes from more draws.
 
 The twenty-seventh's decomposition was scored twice. Commit `7f975c5b1`
@@ -803,11 +826,13 @@ four minutes in for the same reason; its second
 `experiments/controller-seed-search.json` at commit `e90ab0190`) ran on
 the fixed library, and every one of its paths holds the window once, as
 does every path of the twenty-ninth (`exp-controller-seed-search-84`,
-the same file at commit `00df58a7a`). The thirtieth batch
-(`exp-controller-seed-search-85`, the same file at commit `725e616e9`)
-trains BBRv3's seeds 557 to 572 at widths 7 and 10, in the same way.
-UNRUN: the thirtieth batch, which is training, seed 487 in the closed
-loop on its formulas, and a release of the first batch's scores.
+the same file at commit `00df58a7a`) and the thirtieth
+(`exp-controller-seed-search-85`, at commit `725e616e9`). The
+thirty-first batch (`exp-controller-seed-search-86`, the same file at
+commit `af80db87a`) trains BBRv3's seeds 573 to 588 at widths 7 and 10,
+in the same way. UNRUN: the thirty-first batch, which is training,
+seed 487 in the closed loop on its formulas, and a release of the first
+batch's scores.
 
 `ground.py decompose` on the 18 confirmed controllers
 (`exp-ground-rl-confirm-32`, the window seen) and the 18 with the window
@@ -1105,7 +1130,8 @@ UNRUN: the count over m, and the other comparisons.
 | `controller-seed-search-81-rescored` | The twenty-seventh batch's 32 draws decomposed again at commit `42550b244`, on the session's machine. No hit; none decomposes. |
 | `exp-controller-seed-search-83` | The twenty-eighth batch: BBRv3's seeds 525 to 540, widths 7 and 10, as the second. No hit; none decomposes. |
 | `exp-controller-seed-search-84` | The twenty-ninth batch: BBRv3's seeds 541 to 556, widths 7 and 10, as the second. No hit; none decomposes. |
-| `exp-controller-seed-search-85` | The thirtieth batch: BBRv3's seeds 557 to 572, widths 7 and 10, as the second. Running. |
+| `exp-controller-seed-search-85` | The thirtieth batch: BBRv3's seeds 557 to 572, widths 7 and 10, as the second. No hit; none decomposes. |
+| `exp-controller-seed-search-86` | The thirty-first batch: BBRv3's seeds 573 to 588, widths 7 and 10, as the second. Running. |
 | `exp-steps-broad-30s-9`, `exp-phase0-teachers-1`, `exp-phase0-steps-2` | Old guest; not used. |
 
 ## A fault in earlier episodes
